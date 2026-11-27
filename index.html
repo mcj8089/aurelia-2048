@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>AURELIA · Garden of Gems — A 2048 Reimagined</title>
+  <meta name="description" content="Slide the garden awake in AURELIA, a jewel-toned 2048 reimagining. Fuse twin gems, cultivate rarer blooms and raise the Celestial Bloom across four moonlit conservatory chambers. Free in your browser." />
+  <meta name="keywords" content="2048, AURELIA, garden of gems, browser puzzle, slide puzzle, jewel game, 2048 online, Pipy Games" />
+  <meta name="author" content="Pipy Games" />
+  <meta name="theme-color" content="#06130f" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href="https://pipygames.com/games/aurelia-2048/" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pipy Games" />
+  <meta property="og:url" content="https://pipygames.com/games/aurelia-2048/" />
+  <meta property="og:title" content="AURELIA · Garden of Gems — A 2048 Reimagined" />
+  <meta property="og:description" content="Fuse twin gems, cultivate rarer blooms and raise the Celestial Bloom across four moonlit conservatory chambers." />
+  <meta property="og:image" content="https://pipygames.com/games/aurelia-2048/assets/images/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AURELIA: a moonlit jewel garden arranged around an ornate 2048 board" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AURELIA · Garden of Gems — A 2048 Reimagined" />
+  <meta name="twitter:description" content="Slide the garden awake. Four moonlit glasshouses, jewel flowers, and one quiet rule: two alike become one." />
+  <meta name="twitter:image" content="https://pipygames.com/games/aurelia-2048/assets/images/og-cover.jpg" />
+  <meta name="twitter:image:alt" content="AURELIA: a moonlit jewel garden arranged around an ornate 2048 board" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="src/sdk/sdk-styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "AURELIA · Garden of Gems",
+    "url": "https://pipygames.com/games/aurelia-2048/",
+    "description": "A 2048 reimagining set in a moonlit Art Nouveau conservatory. Fuse jewel tiles across four chambers with victory blooms from 1024 to 8192.",
+    "genre": ["Puzzle", "Casual", "2048"],
+    "gamePlatform": ["Web browser", "Desktop", "Mobile"],
+    "applicationCategory": "Game",
+    "operatingSystem": "Any",
+    "publisher": { "@type": "Organization", "name": "Pipy Games", "url": "https://pipygames.com" },
+    "image": "https://pipygames.com/games/aurelia-2048/assets/images/og-cover.jpg",
+    "inLanguage": ["en", "zh-CN"],
+    "isAccessibleForFree": true
+  }
+  </script>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "@aurelia/": "./src/",
+      "@config/": "./config/"
+    }
+  }
+  </script>
+</head>
+
+<body class="is-booting">
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-back" viewBox="0 0 24 24">
+      <path d="M10.4 5.2c-.5.4-3.9 4-5.2 5.7-.4.5-.4 1.1 0 1.6 1.3 1.7 4.7 5.3 5.2 5.7.7.6 1.8.2 1.8-.8v-2.7c3.9-.3 6.2 1.1 8 4.1.3.5 1.2.2 1.2-.4-.2-5.4-3.4-8.3-9.2-8.7V7.3c0-1-1.1-1.5-1.8-.9Z" fill="currentColor"/>
+      <path d="M8.4 9.9c-1.4 1.4-2.2 2.2-2.8 2.9 1 1.1 1.9 2.1 2.8 3M15.8 17.6c-1.1-2-2.9-3.4-5.4-3.6" fill="none" stroke="rgba(255,244,205,.55)" stroke-width=".7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24">
+      <path d="M4.6 9.2c-.5 0-1 .4-1 1v3.6c0 .6.5 1 1 1h2.1l3.8 3.1c.6.5 1.5.1 1.5-.7V6.8c0-.8-.9-1.2-1.5-.7L6.7 9.2H4.6Z" fill="currentColor"/>
+      <path d="M15 8.2c1.5 1 2.4 2.3 2.4 3.8s-.9 2.8-2.4 3.8M17.7 5.5c2.4 1.7 3.8 3.9 3.8 6.5s-1.4 4.8-3.8 6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="15.2" cy="12" r=".9" fill="rgba(255,244,205,.7)"/>
+    </symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24">
+      <path d="M4.6 9.2c-.5 0-1 .4-1 1v3.6c0 .6.5 1 1 1h2.1l3.8 3.1c.6.5 1.5.1 1.5-.7V6.8c0-.8-.9-1.2-1.5-.7L6.7 9.2H4.6Z" fill="currentColor"/>
+      <path d="M15.4 9.6l4.4 4.8M19.8 9.6l-4.4 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24">
+      <path d="M12 3.4c1 1.3 1.4 2.6.9 3.8 1 .4 1.9 1.1 2.5 2 1.3-.3 2.5 0 3.6 1.1-1.3 1-2.6 1.4-3.8.9-.4 1-1.1 1.9-2 2.5.3 1.3 0 2.5-1.1 3.6-1-1.3-1.4-2.6-.9-3.8-1-.4-1.9-1.1-2.5-2-1.3.3-2.5 0-3.6-1.1 1.3-1 2.6-1.4 3.8-.9.4-1 1.1-1.9 2-2.5-.3-1.3 0-2.5 1.1-3.6Z" fill="none" stroke="currentColor" stroke-width="1.25"/>
+      <circle cx="12" cy="9.6" r="2.4" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M8 16.8c1.2-.7 2.5-.9 4-.6 1.4-.3 2.8-.1 4 .6M9.2 19.6c.9-.5 1.8-.6 2.8-.4 1-.2 1.9-.1 2.8.4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-share" viewBox="0 0 24 24">
+      <circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="17.6" cy="6" r="2.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="17.6" cy="18" r="2.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M8.4 10.9 15.3 7.2M8.4 13.1 15.3 16.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M6 9.4c.4-1 .5-1.9.3-2.8M6 17.4c.3-.9.2-1.8-.2-2.7" fill="none" stroke="rgba(255,244,205,.55)" stroke-width=".9" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24">
+      <path d="M7.2 5.2c-.6.2-3.4 2.8-4 3.6-.3.4-.2.9.2 1.2.8.7 3.3 2.5 4.1 3 .5.3 1.1-.1 1-.7l-.2-2c3.4-.3 5.9.8 7.6 3.3 1.3 2 2 4.2 2.2 6.1.1.7 1 .8 1.2.1.8-5.8-2.3-10.2-8.6-10.9l.2-2.2c0-.8-.7-1.2-1.4-.8l-2.3 1.4Z" fill="currentColor"/>
+      <path d="M8.8 9.7c-1.8-.1-3.4.3-4.9 1.2" fill="none" stroke="rgba(255,244,205,.5)" stroke-width=".8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-hint" viewBox="0 0 24 24">
+      <path d="M12 2.8c.5 1.1-.1 2.1-.8 2.8 1.2 1 1.9 2.4 1.9 4 0 1.6-.8 2.8-2.1 3.8l-1.5 3.1h4.9c.6 0 1 .5.9 1.1l-.4 2H9.8l-.4-2c0-.6.4-1.1.9-1.1h1.3l.9-2.1c-2.2-1.1-3.6-3-3.6-5.2 0-2.9 1.6-5 3.1-6.4Z" fill="currentColor"/>
+      <path d="M12 4.9c1.5.9 2.3 2.3 2.3 3.9M8.1 19.4c2.6.5 5.3.5 7.9 0" fill="none" stroke="rgba(255,244,205,.6)" stroke-width=".8" stroke-linecap="round"/>
+      <circle cx="12" cy="8.9" r="1.4" fill="rgba(255,244,205,.55)"/>
+    </symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24">
+      <path d="M8.2 5.4c-.5 0-.9.4-.9.9v11.4c0 .5.4.9.9.9h2c.5 0 .9-.4.9-.9V6.3c0-.5-.4-.9-.9-.9h-2Zm5.6 0c-.5 0-.9.4-.9.9v11.4c0 .5.4.9.9.9h2c.5 0 .9-.4.9-.9V6.3c0-.5-.4-.9-.9-.9h-2Z" fill="currentColor"/>
+      <path d="M5 4.5c4.7-1.3 9.4-1.3 14 0M5 19.5c4.7 1.3 9.4 1.3 14 0" fill="none" stroke="rgba(255,244,205,.5)" stroke-width=".9" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6.4c2.3 2.2 4.4 4.3 6.2 6.1 1.8-1.8 3.9-3.9 6.2-6.1M6 17.6c2.3-2.2 4.4-4.3 6.2-6.1 1.8 1.8 3.9 3.9 6.2 6.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M4.4 4.2c5.1-2 10.1-2 15.2 0M4.4 19.8c5.1 2 10.1 2 15.2 0" fill="none" stroke="rgba(255,244,205,.45)" stroke-width=".7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M7.4 4.8c0-.8.9-1.3 1.6-.9l10.4 6.6c.7.4.7 1.4 0 1.8L9 19c-.7.4-1.6-.1-1.6-.9V4.8Z" fill="currentColor"/>
+      <path d="M9.4 6.7v10.1l7.8-5.1-7.8-5Z" fill="rgba(6,19,15,.28)"/>
+      <path d="M18.6 3.6c1.6 5.5 1.6 11.1 0 16.6" fill="none" stroke="rgba(255,244,205,.5)" stroke-width=".8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="M12 3.2 3.8 10c-.5.4-.3 1.1.3 1.1h1.6v7.2c0 .5.4.9.9.9h4.1v-4.8h2.6v4.8h4.1c.5 0 .9-.4.9-.9v-7.2H20c.6 0 .8-.8.3-1.1L12 3.2Z" fill="currentColor"/>
+      <path d="M6.8 10.2v8.2M17.2 10.2v8.2M9.7 5.4c1.5-1 3.1-1.6 4.8-1.9" fill="none" stroke="rgba(255,244,205,.5)" stroke-width=".8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24">
+      <path d="M12 4.2c4.4 0 7.9 3.4 7.9 7.8S16.4 19.8 12 19.8c-3 0-5.7-1.6-7-4.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M9.7 3.2 6 5.2c-.7.4-.7 1.3 0 1.7l3.7 2c.7.4 1.5-.1 1.5-.9V4.1c0-.8-.8-1.2-1.5-.9Z" fill="currentColor"/>
+      <path d="M12 8.7v3.7l2.6 1.5" fill="none" stroke="rgba(255,244,205,.65)" stroke-width="1" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <path d="M8.4 7.4V5.6c0-.9.7-1.6 1.6-1.6h8c.9 0 1.6.7 1.6 1.6v8c0 .9-.7 1.6-1.6 1.6h-1.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M4.4 9.2c0-.9.7-1.6 1.6-1.6h8c.9 0 1.6.7 1.6 1.6v8c0 .9-.7 1.6-1.6 1.6h-8c-.9 0-1.6-.7-1.6-1.6v-8Z" fill="currentColor" opacity=".22"/>
+      <path d="M4.4 9.2c0-.9.7-1.6 1.6-1.6h8c.9 0 1.6.7 1.6 1.6v8c0 .9-.7 1.6-1.6 1.6h-8c-.9 0-1.6-.7-1.6-1.6v-8Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M7.2 11.8h5.6M7.2 14.4h4.2" stroke="rgba(255,244,205,.55)" stroke-width=".8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 3.4v10.2m0 0c1.5-1.2 2.9-2.5 4.2-3.9M12 13.6c-1.5-1.2-2.9-2.5-4.2-3.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4.6 15.2v3.2c0 1 .8 1.8 1.8 1.8h11.2c1 0 1.8-.8 1.8-1.8v-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M8.2 18.6h7.6" stroke="rgba(255,244,205,.55)" stroke-width=".8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M4.8 12.4c1.9 1.3 3.5 3 5 5 2.9-4.6 6-8.1 9.4-10.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="M8.4 5.2c2.8 2.1 5.1 4.4 6.8 6.8-1.7 2.4-4 4.7-6.8 6.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <path d="M7 10V7.8c0-2.8 2.2-5 5-5s5 2.2 5 5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M5 10.2c0-.9.7-1.6 1.6-1.6h10.8c.9 0 1.6.7 1.6 1.6v8.2c0 .9-.7 1.6-1.6 1.6H6.6c-.9 0-1.6-.7-1.6-1.6v-8.2Z" fill="currentColor" opacity=".2"/>
+      <path d="M5 10.2c0-.9.7-1.6 1.6-1.6h10.8c.9 0 1.6.7 1.6 1.6v8.2c0 .9-.7 1.6-1.6 1.6H6.6c-.9 0-1.6-.7-1.6-1.6v-8.2Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="12" cy="13.6" r="1.5" fill="currentColor"/>
+      <path d="M12 14.9v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24">
+      <path d="M12 2.6c1.7 2.5 3.8 3.9 6.4 4.2-1.9 2.2-2.5 4.6-1.9 7.2-2.7-.4-4.8.7-6.5 3.2-1.7-2.5-3.8-3.6-6.5-3.2.6-2.6 0-5-1.9-7.2 2.6-.3 4.7-1.7 6.4-4.2Z" fill="currentColor" opacity=".28"/>
+      <path d="M12 4.1c1.3 1.9 2.9 3.1 4.9 3.6-1.4 1.7-1.9 3.5-1.5 5.5-2.1-.2-3.7.6-5 2.4-1.3-1.8-2.9-2.6-5-2.4.4-2 0-3.8-1.5-5.5 2-.5 3.6-1.7 4.9-3.6Z" fill="none" stroke="currentColor" stroke-width="1.05"/>
+      <circle cx="12" cy="9.4" r="1.2" fill="rgba(255,244,205,.65)"/>
+      <path d="M9 18.4c1-.8 2-1.1 3-1.1s2 .3 3 1.1M10.2 21c.6-.4 1.2-.6 1.8-.6s1.2.2 1.8.6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24">
+      <path d="M8 4.2h8v5.2c0 2.7-1.8 4.7-4 4.7s-4-2-4-4.7V4.2Z" fill="currentColor" opacity=".28"/>
+      <path d="M8 4.2h8v5.2c0 2.7-1.8 4.7-4 4.7s-4-2-4-4.7V4.2Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M8 6H5.6c-.8 0-1.4.7-1.2 1.5.5 2.4 1.7 3.8 3.6 4.2M16 6h2.4c.8 0 1.4.7 1.2 1.5-.5 2.4-1.7 3.8-3.6 4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M12 14.2v4.2M9 20.8h6M9.8 18.4h4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M12 3.4v2.2M12 18.4v2.2M3.4 12h2.2M18.4 12h2.2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+      <path d="M15.8 8.2c-1.1 3-2.1 5.1-3.6 7.6-1.1-2.5-2-4.6-3.8-7.6 2.6.6 4.7.6 7.4 0Z" fill="currentColor"/>
+      <circle cx="12" cy="12" r="1" fill="rgba(6,19,15,.6)"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M12 4.2c1.9 1.9 3.8 3.8 5.6 5.8H15v9.2c0 .5-.4.9-.9.9h-4.2c-.5 0-.9-.4-.9-.9v-9.2H6.4l5.6-5.8Z" fill="currentColor"/>
+      <path d="M9.4 15.2h5.2M9.4 17.4h3.8" stroke="rgba(6,19,15,.28)" stroke-width=".8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24">
+      <path d="M20 4.2c-8.8-.7-14.4 2.9-15.4 8.6-.6 3.5 1.6 6.1 4.7 6.4 5.4.5 9.4-5 10.7-15Z" fill="currentColor" opacity=".3"/>
+      <path d="M20 4.2c-8.8-.7-14.4 2.9-15.4 8.6-.6 3.5 1.6 6.1 4.7 6.4 5.4.5 9.4-5 10.7-15Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M6.4 17.6c3.5-3.7 7.2-6.7 11.2-9.4M9.8 13.8c.1-1.7.5-3.3 1.3-4.7M12.9 11.2c1.6-.2 3.1-.1 4.6.4" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M15.6 3.8c-4.6.6-7.8 4.1-7.8 8.2 0 4.4 3.4 8 7.8 8.3-1.3.7-2.7 1-4.2 1-5.1 0-9.2-4.1-9.2-9.2S6.3 3 11.4 3c1.5 0 2.9.3 4.2 1Z" fill="currentColor"/>
+      <path d="M17 8.2a4.6 4.6 0 0 1-3.8 5.9" fill="none" stroke="rgba(255,244,205,.55)" stroke-width=".8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-native" viewBox="0 0 24 24">
+      <path d="M12 3.6v10.2M12 3.6c1.4 1.2 2.7 2.5 4 3.9M12 3.6c-1.4 1.2-2.7 2.5-4 3.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5.2 13.2v5.2c0 1 .8 1.8 1.8 1.8h10c1 0 1.8-.8 1.8-1.8v-5.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24">
+      <path d="M13.6 21v-7.4h2.5l.4-2.9h-2.9V8.9c0-.8.2-1.4 1.5-1.4h1.5V4.9c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8.2v2.9h2.5V21h2.9Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M4.4 4.4h4.3l4.1 5.5 4.9-5.5h2l-6 6.8 6.5 8.4h-4.3l-4.5-6-5.3 6h-2l6.4-7.3L4.4 4.4Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-reddit" viewBox="0 0 24 24">
+      <circle cx="18.2" cy="6.4" r="1.8" fill="currentColor"/>
+      <path d="M12 6.7c2.8-.4 5.1.3 6.9 1.8 1.3-.7 2.6-.3 3.1.8.4 1-.1 2.1-1.1 2.5.1 3-2.4 5.6-6.4 6.4-4.7.9-8.2-1-9-4-.6-2.3.8-4.3 3.6-5.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M9.4 10.1c-.9-.5-1.7-1.5-1.6-2.8.1-1.1.9-2 2-2.2.5-.1.9 0 1.3.2l3.1-1.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="9.2" cy="12.4" r="1.1" fill="currentColor"/>
+      <circle cx="14.9" cy="12.4" r="1.1" fill="currentColor"/>
+      <path d="M9 15c1.8 1.3 4.1 1.3 6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24">
+      <path d="M12 3.2a8.4 8.4 0 0 0-7.1 12.9L3.6 20.4l4.5-1.3A8.4 8.4 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M8.9 7.7c-.4-.8-.8-.8-1.2-.8-.5 0-1.2.3-1.5 1.2-.3.9.1 2.2 1 3.6.9 1.4 2.5 3.1 4.8 3.9 2.2.8 2.8.2 3.3-.2.5-.5.8-1.4.7-2-.1-.4-.4-.5-.8-.7l-1.7-.8c-.5-.2-.8-.1-1.1.3l-.6.8c-.2.2-.5.3-.8.1-.6-.3-1.4-.7-2.2-1.5-.7-.7-1.1-1.4-1.3-1.8-.1-.3 0-.5.2-.7l.6-.6c.3-.3.3-.6.2-.9L8.9 7.7Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24">
+      <path d="M20.8 4.2 3.4 10.9c-.9.4-.8 1.6.1 1.8l4.6 1.2 1.8 5c.3.8 1.3 1 1.9.3l2.4-2.5 4.4 3.2c.8.6 1.9.1 2-1l1.4-13.7c.1-.9-.8-1.5-1.6-1.2l.4.2ZM8.8 13.2l8.1-5.9-6.4 6.7-.3 3.3-1.4-4.1Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24">
+      <path d="M5.2 8.9h3v10.4h-3V8.9Zm1.5-4.6a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6ZM10.2 8.9h2.9v1.4c.7-1 1.8-1.7 3.2-1.7 2.6 0 3.6 1.6 3.6 4.2v6.5h-3v-5.9c0-1.4-.4-2.2-1.6-2.2-1.1 0-1.8.7-1.8 2.2v5.9h-3V8.9Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24">
+      <path d="M21.2 7.2c-.2-1.4-1.2-2.4-2.6-2.6C16.5 4.2 14.2 4 12 4s-4.5.2-6.6.6C4 4.8 3 5.8 2.8 7.2 2.6 8.7 2.5 10.3 2.5 12s.1 3.3.3 4.8c.2 1.4 1.2 2.4 2.6 2.6 2.1.4 4.4.6 6.6.6s4.5-.2 6.6-.6c1.4-.2 2.4-1.2 2.6-2.6.2-1.5.3-3.1.3-4.8s-.1-3.3-.3-4.8Z" fill="currentColor"/>
+      <path d="M10.2 8.7c0-.5.5-.8.9-.5l4.6 3.1c.4.3.4.9 0 1.2l-4.6 3.1c-.4.3-.9 0-.9-.5V8.7Z" fill="#0b1512"/>
+    </symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24">
+      <path d="M14.4 3.4h2.7c.2 1.2.7 2.2 1.6 3 .8.7 1.8 1.1 3 1.2v2.9c-1.7 0-3.2-.5-4.6-1.5v6.4c0 3.5-2.4 5.8-5.6 5.8-3 0-5.4-2.3-5.4-5.3 0-3 2.4-5.4 5.5-5.4.3 0 .6 0 .9.1v3c-.3-.1-.6-.2-.9-.2-1.4 0-2.5 1.1-2.5 2.5s1.1 2.5 2.5 2.5c1.5 0 2.5-1 2.5-2.8V3.4h.3Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24">
+      <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/>
+      <path d="M3.6 8.2c1.6-.5 3.2-.8 4.8-.9M19.8 15.8c-1.5.4-3 .6-4.5.7" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" opacity=".55"/>
+    </symbol>
+    <symbol id="i-flower" viewBox="0 0 24 24">
+      <path d="M12 12c-1.8-1.2-3-2.4-3.4-4-.4-1.9.7-3.6 2.4-3.9 1.1-.2 2 .3 2.7 1.1.7-.8 1.6-1.3 2.7-1.1 1.7.3 2.8 2 2.4 3.9-.4 1.6-1.6 2.8-3.4 4" fill="none" stroke="currentColor" stroke-width="1.15" transform="rotate(0 12 12)"/>
+      <path d="M12 12c-1.2 1.8-2.4 3-4 3.4-1.9.4-3.6-.7-3.9-2.4-.2-1.1.3-2 1.1-2.7-.8-.7-1.3-1.6-1.1-2.7.3-1.7 2-2.8 3.9-2.4 1.6.4 2.8 1.6 4 3.4" fill="none" stroke="currentColor" stroke-width="1.15" transform="rotate(90 12 12)"/>
+      <path d="M12 12c1.8 1.2 3 2.4 3.4 4 .4 1.9-.7 3.6-2.4 3.9-1.1.2-2-.3-2.7-1.1-.7.8-1.6 1.3-2.7 1.1-1.7-.3-2.8-2-2.4-3.9.4-1.6 1.6-2.8 3.4-4" fill="none" stroke="currentColor" stroke-width="1.15" transform="rotate(180 12 12)"/>
+      <path d="M12 12c1.2-1.8 2.4-3 4-3.4 1.9-.4 3.6.7 3.9 2.4.2 1.1-.3 2-1.1 2.7.8.7 1.3 1.6 1.1 2.7-.3 1.7-2 2.8-3.9 2.4-1.6-.4-2.8-1.6-4-3.4" fill="none" stroke="currentColor" stroke-width="1.15" transform="rotate(270 12 12)"/>
+      <circle cx="12" cy="12" r="1.7" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <div id="app">
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <div id="screens">
+      <!-- ══════════════════════════════ SPLASH ══════════════════════════════ -->
+      <section id="screen-splash" class="screen screen--splash is-active" aria-label="AURELIA">
+        <img class="art-layer art-layer--splash" src="assets/images/keyart.jpg" data-asset="assets/images/keyart.jpg" alt="" />
+        <div class="art-veil" aria-hidden="true"></div>
+        <div class="splash-fireflies" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+
+        <div class="splash-shell">
+          <div class="splash-brand">
+            <p class="kicker splash-kicker" data-i18n="splash_kicker">PIPY GAMES PRESENTS</p>
+            <a class="site-plate" href="https://pipygames.com" target="_blank" rel="noopener">
+              <span class="site-plate__rule"></span>
+              <span class="site-plate__dot"></span>
+              <span data-i18n="splash_site">pipygames.com</span>
+            </a>
+            <div class="splash-lockup">
+              <h1 class="wordmark">AURELIA</h1>
+              <p class="splash-sub">GARDEN OF GEMS <span>·</span> 2048</p>
+              <div class="splash-flourish" aria-hidden="true">
+                <svg viewBox="0 0 320 28"><path d="M4 14h108c7 0 10-7 17-7s10 7 17 7h28M316 14H208c-7 0-10 7-17 7s-10-7-17-7h-28" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M160 5c5 3 8 6 8 9s-3 6-8 9c-5-3-8-6-8-9s3-6 8-9Z" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="160" cy="14" r="2" fill="currentColor"/></svg>
+              </div>
+            </div>
+            <div class="health-card">
+              <span class="health-card__seal"><svg><use href="#i-leaf"/></svg></span>
+              <p data-i18n="splash_health">Healthy gaming advice — Resist harmful games, refuse pirated copies, protect your privacy. Play in moderation.</p>
+            </div>
+          </div>
+
+          <div class="splash-boot">
+            <div class="moon-dial" id="moon-dial" style="--progress:0">
+              <svg class="moon-dial__frame" viewBox="0 0 300 300" aria-hidden="true">
+                <defs>
+                  <linearGradient id="dialGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#8d6727"/><stop offset=".35" stop-color="#ffe6a6"/>
+                    <stop offset=".6" stop-color="#e8c476"/><stop offset="1" stop-color="#8d6727"/>
+                  </linearGradient>
+                  <radialGradient id="dialMoon" cx=".38" cy=".32" r=".72">
+                    <stop offset="0" stop-color="#fbffee"/><stop offset=".42" stop-color="#d7f3e6"/>
+                    <stop offset=".8" stop-color="#8cc4b3"/><stop offset="1" stop-color="#3a6a59"/>
+                  </radialGradient>
+                  <radialGradient id="dialHalo" cx=".5" cy=".5" r=".5">
+                    <stop offset=".45" stop-color="rgba(200,255,225,.28)"/><stop offset="1" stop-color="rgba(200,255,225,0)"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="150" cy="150" r="146" fill="url(#dialHalo)"/>
+                <circle cx="150" cy="150" r="132" fill="none" stroke="rgba(232,196,118,.22)" stroke-width="1"/>
+                <circle cx="150" cy="150" r="126" fill="none" stroke="url(#dialGold)" stroke-width=".8" stroke-dasharray="2 7"/>
+                <g id="dial-petals" class="dial-petals"></g>
+                <circle id="dial-track" cx="150" cy="150" r="106" fill="none" stroke="rgba(232,196,118,.16)" stroke-width="3"/>
+                <circle id="dial-progress" cx="150" cy="150" r="106" fill="none" stroke="url(#dialGold)" stroke-width="3" stroke-linecap="round" stroke-dasharray="666" stroke-dashoffset="666" transform="rotate(-90 150 150)"/>
+                <circle cx="150" cy="150" r="94" fill="none" stroke="rgba(244,234,210,.14)" stroke-width=".7"/>
+                <g id="dial-firefly" class="dial-firefly">
+                  <circle cx="150" cy="44" r="9" fill="rgba(255,240,180,.16)"/>
+                  <circle cx="150" cy="44" r="3.2" fill="#ffe6a6"/>
+                </g>
+                <circle cx="150" cy="150" r="78" fill="url(#dialMoon)" opacity=".13"/>
+                <circle cx="150" cy="150" r="62" fill="none" stroke="rgba(232,196,118,.35)" stroke-width=".8"/>
+                <path d="M104 190c22 12 70 12 92 0" fill="none" stroke="url(#dialGold)" stroke-width=".9" opacity=".75"/>
+                <path d="M150 74c4 10 10 16 20 20-10 4-16 10-20 20-4-10-10-16-20-20 10-4 16-10 20-20Z" fill="none" stroke="rgba(232,196,118,.4)" stroke-width=".8"/>
+              </svg>
+              <div class="moon-dial__core">
+                <span class="dial-pct"><b id="boot-pct">0</b><i>%</i></span>
+                <span class="dial-caption" data-i18n="splash_loading">Waking the garden</span>
+              </div>
+            </div>
+
+            <div class="boot-copy">
+              <p class="boot-step" id="boot-step" aria-live="polite">Unlocking the conservatory</p>
+              <div class="boot-vine" aria-hidden="true">
+                <span class="boot-vine__line"></span>
+                <span class="boot-vine__fill" id="boot-fill"></span>
+                <span class="boot-vine__gem" id="boot-gem"></span>
+                <span class="boot-vine__bud boot-vine__bud--1"></span>
+                <span class="boot-vine__bud boot-vine__bud--2"></span>
+                <span class="boot-vine__bud boot-vine__bud--3"></span>
+              </div>
+              <p class="boot-tip" id="boot-tip">Two gems of the same value become one rarer bloom.</p>
+            </div>
+
+            <p class="splash-disclaimer" data-i18n="splash_disclaimer">An original jewel garden, crafted for your browser.</p>
+          </div>
+        </div>
+
+        <div class="splash-enter" id="splash-enter" hidden>
+          <button class="btn btn--gold btn--enter" id="btn-enter-garden" type="button">
+            <span class="btn__ornament" aria-hidden="true"><svg><use href="#i-gem"/></svg></span>
+            <span class="btn__label" data-i18n="menu_play">Enter the Garden</span>
+            <span class="btn__sub" data-i18n="splash_ready">The garden is awake</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════ MENU ══════════════════════════════ -->
+      <section id="screen-menu" class="screen screen--menu" aria-label="Garden gate">
+        <img class="art-layer art-layer--menu" src="assets/images/keyart.jpg" data-asset="assets/images/keyart.jpg" alt="" />
+        <div class="art-veil art-veil--menu" aria-hidden="true"></div>
+        <div class="menu-mist" aria-hidden="true"></div>
+
+        <header class="menu-top">
+          <div class="brand-mark">
+            <span class="brand-mark__seal"><svg><use href="#i-flower"/></svg></span>
+            <div class="brand-mark__text">
+              <span class="brand-mark__name">AURELIA</span>
+              <span class="brand-mark__sub">GARDEN OF GEMS · 2048</span>
+            </div>
+          </div>
+          <div class="menu-top__right">
+            <a class="site-link" href="https://pipygames.com" target="_blank" rel="noopener">pipygames.com</a>
+            <span class="top-rule" aria-hidden="true"></span>
+            <button class="icon-btn" id="btn-menu-share" type="button" data-i18n-title="menu_share">
+              <svg><use href="#i-share"/></svg><span class="sr-only" data-i18n="menu_share">Share garden</span>
+            </button>
+            <button class="icon-btn" id="btn-menu-settings" type="button" data-i18n-title="menu_settings">
+              <svg><use href="#i-settings"/></svg><span class="sr-only" data-i18n="menu_settings">Settings</span>
+            </button>
+            <button class="icon-btn icon-btn--sound" id="btn-menu-sound" type="button" data-i18n-title="common_toggle_sound">
+              <svg class="icon-on"><use href="#i-sound"/></svg><svg class="icon-off"><use href="#i-muted"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <main class="menu-main">
+          <div class="menu-hero">
+            <p class="kicker" data-i18n="menu_kicker">A 2048 TALE OF GLASS, GOLD &amp; LIVING JEWELS</p>
+            <div class="menu-lockup">
+              <h1 class="wordmark wordmark--menu">AURELIA</h1>
+              <div class="menu-subrow">
+                <span data-i18n="menu_subtitle">GARDEN OF GEMS</span>
+                <b data-i18n="menu_edition">2048</b>
+              </div>
+            </div>
+            <div class="menu-flourish" aria-hidden="true">
+              <svg viewBox="0 0 420 30"><path d="M2 15h140c8 0 12-8 20-8s12 8 20 8h46M418 15H278c-8 0-12 8-20 8s-12-8-20-8h-46" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M210 4c6 4 10 7 10 11s-4 7-10 11c-6-4-10-7-10-11s4-7 10-11Z" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="210" cy="15" r="2.2" fill="currentColor"/></svg>
+            </div>
+            <p class="menu-tagline" data-i18n="menu_tagline">Slide the garden awake. Let twin gems become rarer blooms.</p>
+            <p class="menu-blurb" data-i18n="menu_blurb">Four moonlit glasshouses. One quiet rule: two alike become one.</p>
+
+            <div class="menu-greeting" id="menu-greeting">Welcome, wanderer</div>
+
+            <div class="menu-stats">
+              <div class="stat-plate">
+                <span class="stat-plate__label" data-i18n="menu_best">Best score</span>
+                <strong class="stat-plate__value" id="menu-best">0</strong>
+                <span class="stat-plate__ornament" aria-hidden="true"></span>
+              </div>
+              <div class="stat-plate">
+                <span class="stat-plate__label" data-i18n="menu_best_tile">Rarest bloom</span>
+                <strong class="stat-plate__value stat-plate__value--small" id="menu-best-tile">Unfound</strong>
+                <span class="stat-plate__ornament" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <div class="name-field" id="name-field">
+              <label for="menu-name" data-i18n="menu_name">Garden name</label>
+              <div class="name-field__box">
+                <svg class="name-field__icon"><use href="#i-leaf"/></svg>
+                <input id="menu-name" type="text" maxlength="20" autocomplete="nickname" spellcheck="false" data-i18n-ph="menu_name_ph" placeholder="Leave blank to enter as Guest" />
+                <span class="name-field__gem" aria-hidden="true"></span>
+              </div>
+              <p class="field-msg" id="menu-name-msg" role="status"></p>
+            </div>
+
+            <div class="menu-cta-row">
+              <button class="btn btn--primary btn--play" id="btn-play" type="button">
+                <span class="btn__halo" aria-hidden="true"></span>
+                <span class="btn__label" data-i18n="menu_play">Enter the Garden</span>
+                <span class="btn__sub" data-i18n="menu_play_sub">Arrows / WASD · swipe on touch</span>
+                <span class="btn__arrow" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </button>
+              <button class="btn btn--quiet" id="btn-howto" type="button">
+                <svg class="btn__icon"><use href="#i-compass"/></svg>
+                <span class="btn__label" data-i18n="menu_howto">How to play</span>
+                <span class="btn__sub" data-i18n="menu_howto_sub">Four small truths</span>
+              </button>
+            </div>
+            <p class="menu-note"><svg><use href="#i-lock"/></svg><span data-i18n="aria_free_play">Your best scores are stored only on this device.</span></p>
+          </div>
+
+          <aside class="chamber-panel">
+            <div class="chamber-panel__head">
+              <div class="chamber-panel__title">
+                <span class="kicker" data-i18n="menu_choose">Choose your glasshouse</span>
+                <h2 data-i18n="menu_choose_sub">A larger board makes room — and asks for a rarer bloom.</h2>
+              </div>
+              <span class="chamber-panel__seal" aria-hidden="true"><svg><use href="#i-moon"/></svg></span>
+            </div>
+            <div class="chamber-list" id="chamber-list"></div>
+            <div class="chamber-tip" id="chamber-tip">
+              <span class="chamber-tip__flower" aria-hidden="true"><svg><use href="#i-flower"/></svg></span>
+              <p>Keep your rarest gem anchored in one corner.</p>
+            </div>
+            <div class="menu-quick">
+              <button class="quick-btn" id="btn-menu-share2" type="button">
+                <svg><use href="#i-share"/></svg>
+                <span><b data-i18n="menu_share">Share garden</b><small data-i18n="menu_share_sub">Invite a fellow cultivator</small></span>
+              </button>
+              <button class="quick-btn" id="btn-menu-howto2" type="button">
+                <svg><use href="#i-compass"/></svg>
+                <span><b data-i18n="menu_howto">How to play</b><small data-i18n="howto_sub">A familiar 2048, replanted.</small></span>
+              </button>
+            </div>
+          </aside>
+        </main>
+
+        <footer class="menu-foot">
+          <span data-i18n="menu_footer">An original jewel-garden puzzle by Pipy Games</span>
+          <span class="menu-foot__dot" aria-hidden="true"></span>
+          <span class="menu-foot__site">pipygames.com</span>
+          <button class="text-link" id="btn-menu-settings2" type="button" data-i18n="common_settings">Settings</button>
+        </footer>
+      </section>
+
+      <!-- ══════════════════════════════ GAME ══════════════════════════════ -->
+      <section id="screen-game" class="screen screen--game" aria-label="Aurelia game">
+        <img class="art-layer art-layer--game" src="assets/images/garden-hall.jpg" data-asset="assets/images/garden-hall.jpg" alt="" aria-hidden="true" />
+        <canvas id="garden-canvas" class="garden-canvas" aria-hidden="true"></canvas>
+        <div class="game-veil" aria-hidden="true"></div>
+
+        <header class="game-top">
+          <div class="game-top__left">
+            <button class="icon-btn icon-btn--ornate" id="btn-game-menu" type="button" data-i18n-title="aria_menu">
+              <svg><use href="#i-back"/></svg>
+              <span class="sr-only" data-i18n="hud_menu">Menu</span>
+            </button>
+            <div class="game-chamber">
+              <span class="game-chamber__seal"><svg><use href="#i-moon"/></svg></span>
+              <div>
+                <span class="kicker game-chamber__kicker" id="game-chamber-kicker">MOONLIT ATRIUM</span>
+                <h2 class="game-chamber__name" id="game-chamber-name">Moonlit Atrium</h2>
+              </div>
+            </div>
+          </div>
+
+          <div class="hud" id="game-hud">
+            <div class="hud-card hud-card--score">
+              <span class="hud-card__label" data-i18n="hud_score">Score</span>
+              <strong id="hud-score">0</strong>
+              <span class="hud-card__best"><svg><use href="#i-trophy"/></svg><em id="hud-best">0</em></span>
+            </div>
+            <div class="hud-card">
+              <span class="hud-card__label" data-i18n="hud_goal">Victory</span>
+              <strong id="hud-goal">2048</strong>
+              <span class="hud-card__best"><svg><use href="#i-moon"/></svg><em id="hud-goal-pct">0%</em></span>
+            </div>
+            <div class="hud-card">
+              <span class="hud-card__label" data-i18n="hud_moves">Moves</span>
+              <strong id="hud-moves">0</strong>
+              <span class="hud-card__best"><svg><use href="#i-flower"/></svg><em id="hud-merges">0</em></span>
+            </div>
+          </div>
+
+          <div class="game-top__right">
+            <button class="icon-btn" id="btn-game-sound" type="button" data-i18n-title="common_toggle_sound">
+              <svg class="icon-on"><use href="#i-sound"/></svg><svg class="icon-off"><use href="#i-muted"/></svg>
+            </button>
+            <button class="icon-btn" id="btn-game-settings" type="button" data-i18n-title="aria_settings">
+              <svg><use href="#i-settings"/></svg>
+            </button>
+            <button class="icon-btn" id="btn-pause" type="button" data-i18n-title="toast_paused">
+              <svg><use href="#i-pause"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="game-stage">
+          <div class="board-column">
+            <div class="board-frame" id="board-frame">
+              <span class="board-frame__corner board-frame__corner--tl" aria-hidden="true"></span>
+              <span class="board-frame__corner board-frame__corner--tr" aria-hidden="true"></span>
+              <span class="board-frame__corner board-frame__corner--bl" aria-hidden="true"></span>
+              <span class="board-frame__corner board-frame__corner--br" aria-hidden="true"></span>
+              <div class="board-canvas-wrap" id="board-wrap">
+                <canvas id="game-canvas" role="img" tabindex="0" aria-label="Aurelia 2048 game board" data-i18n-aria="board_aria"></canvas>
+              </div>
+              <div class="board-glare" aria-hidden="true"></div>
+              <div class="combo-banner" id="combo-banner" aria-live="polite"></div>
+            </div>
+
+            <div class="board-controls">
+              <div class="petal-compass" id="petal-compass" aria-label="Directional controls">
+                <button class="compass-btn compass-btn--up" data-dir="up" type="button" aria-label="Up"><svg><use href="#i-arrow"/></svg></button>
+                <button class="compass-btn compass-btn--left" data-dir="left" type="button" aria-label="Left"><svg><use href="#i-arrow"/></svg></button>
+                <span class="compass-core" aria-hidden="true"><svg><use href="#i-flower"/></svg></span>
+                <button class="compass-btn compass-btn--right" data-dir="right" type="button" aria-label="Right"><svg><use href="#i-arrow"/></svg></button>
+                <button class="compass-btn compass-btn--down" data-dir="down" type="button" aria-label="Down"><svg><use href="#i-arrow"/></svg></button>
+              </div>
+              <div class="board-actions">
+                <button class="tool-btn" id="btn-undo" type="button">
+                  <span class="tool-btn__icon"><svg><use href="#i-undo"/></svg><span class="tool-btn__badge" id="undo-badge">3</span></span>
+                  <span class="tool-btn__copy"><b data-i18n="hud_undo">Echo</b><small id="undo-label">3 echoes left</small></span>
+                </button>
+                <button class="tool-btn" id="btn-hint" type="button">
+                  <span class="tool-btn__icon"><svg><use href="#i-hint"/></svg></span>
+                  <span class="tool-btn__copy"><b data-i18n="hud_hint">Hint</b><small data-i18n="hud_hint_show">Show a gentle hint</small></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="ledger" id="ledger">
+            <div class="ledger__top">
+              <div>
+                <span class="kicker" data-i18n="game_garden_ledger">The bloom ledger</span>
+                <p class="ledger__sub" data-i18n="game_ledger_sub">Your garden, at a glance</p>
+              </div>
+              <span class="ledger__live"><i></i><span data-i18n="game_live_status">GARDEN IN BLOOM</span></span>
+            </div>
+
+            <div class="ledger-score">
+              <div class="ledger-score__main">
+                <span class="ledger-score__label" data-i18n="hud_score">Score</span>
+                <strong id="ledger-score">0</strong>
+                <div class="ledger-score__best">
+                  <svg><use href="#i-trophy"/></svg>
+                  <span><b id="ledger-best">0</b><small data-i18n="hud_best">Best</small></span>
+                </div>
+              </div>
+              <div class="goal-ring" id="goal-ring" style="--p:0">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(232,196,118,.16)" stroke-width="5"/>
+                  <circle id="goal-ring-arc" cx="60" cy="60" r="50" fill="none" stroke="url(#goalGrad)" stroke-width="5" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)"/>
+                  <defs>
+                    <linearGradient id="goalGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#8d6727"/><stop offset=".5" stop-color="#ffe6a6"/><stop offset="1" stop-color="#e8c476"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="goal-ring__core">
+                  <span id="goal-ring-pct">0%</span>
+                  <small data-i18n="hud_goal">Victory</small>
+                  <b id="goal-ring-target">2048</b>
+                </div>
+              </div>
+            </div>
+
+            <div class="ledger-bloom">
+              <div class="ledger-bloom__head">
+                <span data-i18n="game_ledger_highest">Rarest bloom</span>
+                <b id="ledger-bloom-name">Dewdrop</b>
+              </div>
+              <div class="bloom-row" id="bloom-row" aria-hidden="true"></div>
+              <div class="ledger-bloom__foot">
+                <span id="ledger-bloom-goal">2048 to the victory bloom</span>
+                <span class="ledger-bloom__seal" aria-hidden="true"><svg><use href="#i-gem"/></svg></span>
+              </div>
+            </div>
+
+            <div class="ledger-card ledger-card--goal">
+              <div class="ledger-card__head">
+                <span class="ledger-card__icon"><svg><use href="#i-moon"/></svg></span>
+                <div><b data-i18n="game_ledger_goal">Path to the victory bloom</b><small id="ledger-next">Next bloom</small></div>
+              </div>
+              <div class="goal-vine" aria-hidden="true">
+                <span class="goal-vine__track"></span>
+                <span class="goal-vine__fill" id="goal-vine-fill"></span>
+                <span class="goal-vine__bloom" id="goal-vine-bloom"><svg><use href="#i-flower"/></svg></span>
+              </div>
+            </div>
+
+            <div class="ledger-tools">
+              <button class="ledger-card ledger-card--tool" id="ledger-undo" type="button">
+                <span class="ledger-card__icon"><svg><use href="#i-undo"/></svg></span>
+                <span class="ledger-card__copy">
+                  <b data-i18n="game_ledger_echo">Garden echo</b>
+                  <small id="ledger-echo-left">Echoes remaining: 3</small>
+                </span>
+                <span class="ledger-card__count" id="ledger-echo-count">3</span>
+              </button>
+              <button class="ledger-card ledger-card--tool" id="ledger-hint" type="button">
+                <span class="ledger-card__icon"><svg><use href="#i-hint"/></svg></span>
+                <span class="ledger-card__copy">
+                  <b data-i18n="game_ledger_hint">A gentle nudge</b>
+                  <small id="ledger-hint-state">Whispers are on</small>
+                </span>
+                <span class="ledger-card__dot" id="ledger-hint-dot"></span>
+              </button>
+            </div>
+
+            <div class="ledger-controls">
+              <b data-i18n="game_ledger_controls">Tending the garden</b>
+              <ul>
+                <li><span class="keycap">↑↓←→</span><span data-i18n="game_ledger_control_keys">Arrow keys or WASD</span></li>
+                <li><span class="touch-glyph" aria-hidden="true"><svg><use href="#i-compass"/></svg></span><span data-i18n="game_ledger_control_swipe">Swipe anywhere on the board</span></li>
+                <li><span class="touch-glyph" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span><span data-i18n="game_ledger_control_pad">Or use the petal compass</span></li>
+              </ul>
+            </div>
+
+            <div class="ledger-live">
+              <span><b id="ledger-moves">0</b><small data-i18n="hud_moves">Moves</small></span>
+              <span class="ledger-live__rule" aria-hidden="true"></span>
+              <span><b id="ledger-merges">0</b><small data-i18n="game_ledger_merges">Gem fusions</small></span>
+            </div>
+          </aside>
+        </div>
+
+        <footer class="game-foot">
+          <span class="game-foot__brand">AURELIA</span>
+          <span class="game-foot__dot" aria-hidden="true"></span>
+          <span>pipygames.com</span>
+          <span class="game-foot__spacer"></span>
+          <button class="text-link" id="btn-game-howto" type="button" data-i18n="menu_howto">How to play</button>
+          <button class="text-link" id="btn-game-share" type="button" data-i18n="common_share">Share</button>
+        </footer>
+
+        <div class="coach-bubble" id="coach-bubble" hidden>
+          <span class="coach-bubble__petal" aria-hidden="true"><svg><use href="#i-flower"/></svg></span>
+          <div class="coach-bubble__copy">
+            <b id="coach-title">Wake the garden</b>
+            <p id="coach-body">Swipe the board or press an arrow.</p>
+          </div>
+          <div class="coach-bubble__actions">
+            <button class="mini-btn" id="coach-next" type="button" data-i18n="coach_dismiss">I understand</button>
+            <button class="text-link text-link--small" id="coach-skip" type="button" data-i18n="coach_skip">Skip coaching</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ══════════════════════════════ MODALS ══════════════════════════════ -->
+    <div id="modal-root" class="modal-root" hidden>
+      <div class="modal-scrim" id="modal-scrim"></div>
+
+      <!-- how to -->
+      <section class="modal" id="modal-howto" role="dialog" aria-modal="true" aria-labelledby="howto-title" hidden>
+        <div class="panel panel--howto">
+          <button class="panel__close icon-btn" data-close type="button" data-i18n-title="common_close_panel"><svg><use href="#i-close"/></svg></button>
+          <header class="panel__head">
+            <span class="kicker" data-i18n="howto_kicker">THE GARDENER'S COMPANION</span>
+            <h2 id="howto-title" data-i18n="howto_title">How to play</h2>
+            <p data-i18n="howto_sub">A familiar 2048, replanted in moonlit glass and living jewels.</p>
+          </header>
+          <div class="howto-grid">
+            <article class="howto-card">
+              <span class="howto-card__num">I</span>
+              <span class="howto-card__icon"><svg><use href="#i-arrow"/></svg></span>
+              <h3 data-i18n="howto_1_title">Slide</h3>
+              <p data-i18n="howto_1_body">Swipe the board or press the arrow keys / WASD.</p>
+            </article>
+            <article class="howto-card">
+              <span class="howto-card__num">II</span>
+              <span class="howto-card__icon"><svg><use href="#i-gem"/></svg></span>
+              <h3 data-i18n="howto_2_title">Fuse</h3>
+              <p data-i18n="howto_2_body">Two gems of equal value fuse into the next bloom.</p>
+            </article>
+            <article class="howto-card">
+              <span class="howto-card__num">III</span>
+              <span class="howto-card__icon"><svg><use href="#i-trophy"/></svg></span>
+              <h3 data-i18n="howto_3_title">Reach the victory bloom</h3>
+              <p data-i18n="howto_3_body">Each chamber has a target: 1024, 2048, 4096 or 8192.</p>
+            </article>
+            <article class="howto-card">
+              <span class="howto-card__num">IV</span>
+              <span class="howto-card__icon"><svg><use href="#i-flower"/></svg></span>
+              <h3 data-i18n="howto_4_title">Keep a little space</h3>
+              <p data-i18n="howto_4_body">The run ends only when no move changes the board.</p>
+            </article>
+            <article class="howto-card howto-card--wide">
+              <span class="howto-card__num">V</span>
+              <span class="howto-card__icon"><svg><use href="#i-undo"/></svg></span>
+              <h3 data-i18n="howto_5_title">Echo &amp; whisper</h3>
+              <p data-i18n="howto_5_body">Use one of three Echoes to undo a move.</p>
+            </article>
+          </div>
+          <div class="howto-controls">
+            <div class="howto-control">
+              <span class="keycap">↑↓←→</span><span class="keycap">W A S D</span>
+              <small data-i18n="howto_controls_keys">Arrows / WASD</small>
+            </div>
+            <span class="howto-controls__rule" aria-hidden="true"></span>
+            <div class="howto-control">
+              <span class="touch-glyph"><svg><use href="#i-compass"/></svg></span>
+              <small data-i18n="howto_controls_touch">Swipe · Petal compass</small>
+            </div>
+          </div>
+          <footer class="panel__foot">
+            <button class="btn btn--gold" data-close type="button" data-i18n="howto_close">Return to the garden</button>
+          </footer>
+        </div>
+      </section>
+
+      <!-- settings -->
+      <section class="modal" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+        <div class="panel panel--settings">
+          <button class="panel__close icon-btn" data-close type="button" data-i18n-title="common_close_panel"><svg><use href="#i-close"/></svg></button>
+          <header class="panel__head">
+            <span class="kicker" data-i18n="settings_kicker">GLASSHOUSE PREFERENCES</span>
+            <h2 id="settings-title" data-i18n="settings_title">Settings</h2>
+            <p data-i18n="settings_sub">Tune the light, the music and the garden's whispers.</p>
+          </header>
+
+          <div class="settings-scroll">
+            <section class="settings-group">
+              <div class="settings-group__head"><h3 data-i18n="settings_audio">Sound</h3><span aria-hidden="true"></span></div>
+              <div class="setting-row">
+                <div class="setting-row__label"><b data-i18n="settings_music">Music</b><small data-i18n="settings_music_desc">The conservatory's slow, nocturnal score.</small></div>
+                <input class="range" id="set-music" type="range" min="0" max="100" step="1" value="55" />
+                <output id="set-music-out">55</output>
+              </div>
+              <div class="setting-row">
+                <div class="setting-row__label"><b data-i18n="settings_sfx">Effects</b><small data-i18n="settings_sfx_desc">Gem slides, fusions and petals.</small></div>
+                <input class="range" id="set-sfx" type="range" min="0" max="100" step="1" value="80" />
+                <output id="set-sfx-out">80</output>
+              </div>
+            </section>
+
+            <section class="settings-group">
+              <div class="settings-group__head"><h3 data-i18n="settings_display">Display</h3><span aria-hidden="true"></span></div>
+              <div class="setting-row setting-row--stack">
+                <div class="setting-row__label"><b data-i18n="settings_quality">Render quality</b><small data-i18n="settings_quality_desc">Auto adapts to your device.</small></div>
+                <div class="segmented" id="set-quality" role="group">
+                  <button data-quality="auto" type="button" data-i18n="quality_auto">Auto</button>
+                  <button data-quality="high" type="button" data-i18n="quality_high">Lush</button>
+                  <button data-quality="low" type="button" data-i18n="quality_low">Light</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-row__label"><b data-i18n="settings_motion">Ambient motion</b><small data-i18n="settings_motion_desc">Drifting petals, fireflies and board shimmer.</small></div>
+                <button class="switch" id="set-motion" type="button" role="switch" aria-checked="true"><i></i></button>
+              </div>
+              <div class="setting-row">
+                <div class="setting-row__label"><b data-i18n="settings_hints">Garden whispers</b><small data-i18n="settings_hints_desc">Offer a gentle hint after a long pause.</small></div>
+                <button class="switch" id="set-hints" type="button" role="switch" aria-checked="true"><i></i></button>
+              </div>
+            </section>
+
+            <section class="settings-group">
+              <div class="settings-group__head"><h3 data-i18n="settings_coach">Guidance</h3><span aria-hidden="true"></span></div>
+              <div class="setting-row">
+                <div class="setting-row__label"><b data-i18n="settings_tutorial">Play the tutorial again</b><small data-i18n="settings_tutorial_desc">A short animated lesson in four gestures.</small></div>
+                <button class="btn btn--small" id="btn-replay-tutorial" type="button" data-i18n="settings_tutorial_btn">Replay lesson</button>
+              </div>
+            </section>
+
+            <section class="settings-group settings-group--danger">
+              <div class="settings-group__head"><h3 data-i18n="settings_reset">Reset garden records</h3><span aria-hidden="true"></span></div>
+              <div class="setting-row">
+                <div class="setting-row__label"><b data-i18n="settings_reset">Reset garden records</b><small data-i18n="settings_reset_desc">Erase best scores, gathered blooms and the garden name.</small></div>
+                <button class="btn btn--small btn--danger" id="btn-reset-records" type="button" data-i18n="settings_reset_btn">Reset records</button>
+              </div>
+            </section>
+          </div>
+
+          <footer class="panel__foot panel__foot--split">
+            <small class="panel__about" data-i18n="settings_about">AURELIA · Garden of Gems · v1.0 · original art, music and code</small>
+            <button class="btn btn--gold" data-close type="button" data-i18n="settings_done">Return to the garden</button>
+          </footer>
+        </div>
+      </section>
+
+      <!-- pause -->
+      <section class="modal" id="modal-pause" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+        <div class="panel panel--pause">
+          <header class="panel__head">
+            <span class="kicker" data-i18n="game_garden_ledger">The bloom ledger</span>
+            <h2 id="pause-title" data-i18n="toast_paused">Garden paused</h2>
+            <p data-i18n="game_ledger_sub">Your garden, at a glance</p>
+          </header>
+          <div class="pause-score">
+            <span data-i18n="hud_score">Score</span>
+            <strong id="pause-score">0</strong>
+            <small id="pause-chamber">Moonlit Atrium · 4 × 4</small>
+          </div>
+          <div class="pause-actions">
+            <button class="btn btn--gold" id="btn-resume" type="button" data-i18n="common_continue">Continue</button>
+            <button class="btn btn--quiet" id="btn-pause-howto" type="button" data-i18n="menu_howto">How to play</button>
+            <button class="btn btn--quiet" id="btn-pause-settings" type="button" data-i18n="common_settings">Settings</button>
+            <button class="btn btn--quiet" id="btn-pause-new" type="button" data-i18n="hud_new">New garden</button>
+            <button class="btn btn--quiet btn--danger" id="btn-pause-home" type="button" data-i18n="common_menu">Garden gate</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- results -->
+      <section class="modal" id="modal-results" role="dialog" aria-modal="true" aria-labelledby="results-title" hidden>
+        <div class="panel panel--results">
+          <div class="results-bloom">
+            <canvas id="result-bloom-canvas" width="240" height="240" aria-hidden="true"></canvas>
+            <span class="results-bloom__halo" aria-hidden="true"></span>
+          </div>
+          <header class="panel__head panel__head--results">
+            <span class="kicker" id="results-kicker" data-i18n="results_kicker">CHAPTER CLOSED</span>
+            <h2 id="results-title">The garden blooms</h2>
+            <p id="results-sub">A Sunstone Peony has opened inside the Moonlit Atrium.</p>
+            <p class="results-body" id="results-body">You raised the victory bloom.</p>
+          </header>
+          <div class="results-stats">
+            <div class="result-stat result-stat--hero">
+              <span data-i18n="result_score">Garden score</span>
+              <strong id="result-score">0</strong>
+              <em id="result-new-best" hidden data-i18n="result_new_best">A new personal best</em>
+            </div>
+            <div class="result-stat"><span data-i18n="result_best">Personal best</span><strong id="result-best">0</strong></div>
+            <div class="result-stat"><span data-i18n="result_highest">Rarest bloom</span><strong class="result-stat__tile" id="result-highest">Dewdrop</strong></div>
+            <div class="result-stat"><span data-i18n="result_moves">Moves taken</span><strong id="result-moves">0</strong></div>
+            <div class="result-stat"><span data-i18n="result_goal">Victory bloom</span><strong id="result-goal">2048</strong></div>
+          </div>
+          <div class="results-goal-note" id="results-goal-note">Victory bloom awakened</div>
+          <div class="results-actions" id="results-actions">
+            <button class="btn btn--gold" id="result-primary" type="button" data-i18n="result_keep">Keep tending</button>
+            <button class="btn btn--quiet" id="result-share" type="button" data-i18n="result_share">Share this bloom</button>
+            <button class="btn btn--quiet" id="result-undo" type="button" data-i18n="result_undo">Undo the last move</button>
+            <button class="btn btn--quiet" id="result-new" type="button" data-i18n="result_new">Begin a new garden</button>
+            <button class="btn btn--quiet" id="result-home" type="button" data-i18n="result_home">Return to the gate</button>
+          </div>
+          <p class="results-hint" id="results-hint" data-i18n="result_continue_hint">The board is preserved when you continue.</p>
+        </div>
+      </section>
+
+      <!-- tutorial -->
+      <section class="modal modal--tutorial" id="modal-tutorial" role="dialog" aria-modal="true" aria-labelledby="tutorial-title" hidden>
+        <div class="tutorial-shade" aria-hidden="true"></div>
+        <div class="tutorial-wrap">
+          <div class="tutorial-demo" id="tutorial-demo">
+            <div class="tutorial-demo__frame">
+              <canvas id="tutorial-demo-canvas" width="420" height="420" aria-hidden="true"></canvas>
+              <div class="tutorial-demo__hand" id="tutorial-hand" aria-hidden="true">
+                <svg viewBox="0 0 120 150">
+                  <defs>
+                    <linearGradient id="handSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9cf"/><stop offset=".6" stop-color="#ecc9a4"/><stop offset="1" stop-color="#c99f76"/></linearGradient>
+                    <linearGradient id="handCuff" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e3ad"/><stop offset=".5" stop-color="#c99d4f"/><stop offset="1" stop-color="#7e5a1e"/></linearGradient>
+                  </defs>
+                  <path d="M36 88c-8-10-14-22-16-33-1-5 2-9 7-10 5-1 9 2 11 7l7 15-3-27c-1-6 4-11 10-11s10 5 10 11v3l3-15c1-6 7-9 12-7 5 2 7 7 6 12l-2 12 6-8c4-5 10-4 13 1 3 5 1 10-2 14l-10 15-2 26c-1 10-7 20-15 25-6 4-14 4-20 0-5-3-8-7-11-12Z" fill="url(#handSkin)" stroke="rgba(100,64,30,.5)" stroke-width="1.2"/>
+                  <path d="M37 84c6 2 12 1 17-3M84 60c-3 3-6 8-8 13" fill="none" stroke="rgba(120,80,40,.4)" stroke-width="1.1" stroke-linecap="round"/>
+                  <path d="M25 95c9-8 18-7 22 1 4 8 3 18-4 25-7 7-17 7-23-1-5-7-4-17 5-25Z" fill="url(#handCuff)" stroke="rgba(60,38,8,.5)" stroke-width="1.2"/>
+                  <path d="M30 106c4 2 8 5 10 9M23 115c5 1 9 3 12 6" fill="none" stroke="rgba(63,42,10,.5)" stroke-width="1" stroke-linecap="round"/>
+                  <circle cx="34" cy="104" r="5.2" fill="none" stroke="#ffe6a6" stroke-width="1.4"/>
+                  <circle cx="34" cy="104" r="2.2" fill="#dfffe9"/>
+                </svg>
+              </div>
+              <div class="tutorial-demo__label" data-i18n="tutorial_demo_caption">Live demonstration</div>
+            </div>
+          </div>
+
+          <div class="tutorial-panel">
+            <div class="tutorial-panel__top">
+              <span class="kicker" data-i18n="tutorial_kicker">THE GARDENER'S FIRST LESSON</span>
+              <button class="text-link" id="tutorial-skip" type="button" data-i18n="tutorial_skip">Skip lesson</button>
+            </div>
+            <h2 id="tutorial-title" data-i18n="tutorial_title">How a garden wakes</h2>
+            <p class="tutorial-intro" data-i18n="tutorial_intro">Four small motions, and the glasshouse is yours.</p>
+            <div class="tutorial-progress" id="tutorial-progress" aria-label="Tutorial progress">
+              <span class="tutorial-progress__petal is-active"></span>
+              <span class="tutorial-progress__petal"></span>
+              <span class="tutorial-progress__petal"></span>
+              <span class="tutorial-progress__petal"></span>
+              <em id="tutorial-count">1 of 4</em>
+            </div>
+            <div class="tutorial-copy">
+              <h3 id="tutorial-step-title">Slide the whole garden</h3>
+              <p id="tutorial-step-body">Swipe across the board — or use the arrow keys and WASD.</p>
+              <div class="tutorial-hint" id="tutorial-hint">
+                <svg><use href="#i-arrow"/></svg><span>or press an arrow key</span>
+              </div>
+            </div>
+            <div class="tutorial-actions">
+              <span class="tutorial-tap" id="tutorial-tap" data-i18n="tutorial_tap_continue">Tap anywhere to continue</span>
+              <button class="btn btn--gold" id="tutorial-next" type="button" data-i18n="tutorial_next">Next lesson</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- share -->
+      <section class="modal" id="modal-share" role="dialog" aria-modal="true" aria-labelledby="share-title" hidden>
+        <div class="panel panel--share">
+          <button class="panel__close icon-btn" data-close type="button" data-i18n-title="common_close_panel"><svg><use href="#i-close"/></svg></button>
+          <header class="panel__head panel__head--share">
+            <span class="kicker" data-i18n="share_title">Share the garden</span>
+            <h2 id="share-title" data-i18n="share_title">Share the garden</h2>
+            <p data-i18n="share_sub">Send a moonlit invitation — every link remembers your garden name.</p>
+          </header>
+          <div class="share-layout">
+            <div class="share-preview">
+              <div class="share-preview__frame">
+                <canvas id="share-card-canvas" width="1200" height="630" aria-label="AURELIA share card" data-i18n-aria="share_card_alt"></canvas>
+                <span class="share-preview__shine" aria-hidden="true"></span>
+              </div>
+              <div class="share-name">
+                <label for="share-name" data-i18n="share_name_label">Your garden name</label>
+                <div class="name-field__box">
+                  <svg class="name-field__icon"><use href="#i-leaf"/></svg>
+                  <input id="share-name" type="text" maxlength="20" autocomplete="nickname" spellcheck="false" data-i18n-ph="share_name_ph" placeholder="Optional · Guest if blank" />
+                  <span class="name-field__gem" aria-hidden="true"></span>
+                </div>
+                <p class="field-msg" id="share-name-msg" role="status"></p>
+              </div>
+              <div class="share-tool-row">
+                <button class="btn btn--small" id="btn-share-copy" type="button"><svg class="btn__icon"><use href="#i-copy"/></svg><span data-i18n="share_copy">Copy invitation link</span></button>
+                <button class="btn btn--small" id="btn-share-download" type="button"><svg class="btn__icon"><use href="#i-download"/></svg><span data-i18n="share_download">Save share card</span></button>
+                <button class="btn btn--small btn--gold" id="btn-share-native" type="button"><svg class="btn__icon"><use href="#i-native"/></svg><span data-i18n="share_native">Open device share</span></button>
+              </div>
+              <p class="share-paste-hint" id="share-paste-hint" data-i18n="share_paste_hint">Card saved and link copied.</p>
+            </div>
+            <div class="share-platforms">
+              <div class="share-platforms__head">
+                <span class="kicker" data-i18n="share_platforms">Choose a courtyard</span>
+                <small data-i18n="share_hint_apps">TikTok, Instagram and YouTube open their upload pages — attach the saved card and paste your copied link.</small>
+              </div>
+              <div class="platform-grid" id="platform-grid"></div>
+              <div class="share-qr">
+                <img src="assets/images/qr-game.png" data-asset="assets/images/qr-game.png" alt="" />
+                <span>
+                  <b data-i18n="share_qr_label">Scan to enter the garden</b>
+                  <small>pipygames.com</small>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- confirm -->
+      <section class="modal" id="modal-confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+        <div class="panel panel--confirm">
+          <span class="panel__seal" aria-hidden="true"><svg><use href="#i-flower"/></svg></span>
+          <h2 id="confirm-title">Reset every record?</h2>
+          <p id="confirm-body">This cannot be undone.</p>
+          <div class="confirm-actions">
+            <button class="btn btn--quiet" id="confirm-cancel" type="button" data-i18n="common_cancel">Cancel</button>
+            <button class="btn btn--gold" id="confirm-ok" type="button" data-i18n="common_confirm">Confirm</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ══════════════════════════════ OVERLAYS ══════════════════════════════ -->
+    <div class="overlay overlay--domain" id="domain-overlay" hidden>
+      <div class="overlay__art"><img src="assets/images/keyart.jpg" data-asset="assets/images/keyart.jpg" alt="" /></div>
+      <div class="domain-card">
+        <span class="domain-card__seal"><svg><use href="#i-lock"/></svg></span>
+        <span class="kicker" data-i18n="domain_kicker">A GARDEN BEYOND THE WALLS</span>
+        <h2 data-i18n="domain_title">This copy has wandered off the path</h2>
+        <p id="domain-host-line">This garden is currently rooted at <b>example.com</b>.</p>
+        <p id="domain-body">AURELIA is licensed to grow at localhost and pipygames.com. In 3 seconds the garden gate will return you.</p>
+        <button class="btn btn--gold" id="btn-domain-go" type="button" data-i18n="domain_now">Take me there now</button>
+        <span class="domain-card__count" id="domain-count">3</span>
+      </div>
+    </div>
+
+    <div class="overlay overlay--ad" id="ad-overlay" hidden>
+      <div class="ad-card">
+        <span class="ad-card__ornament" aria-hidden="true"><svg><use href="#i-flower"/></svg></span>
+        <p class="kicker" data-i18n="ad_playing">A short garden interlude</p>
+        <div class="ad-garden" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="ad-note" data-i18n="ad_skip_hint">Your garden is paused while this message plays.</p>
+        <div class="ad-vine"><span></span></div>
+      </div>
+    </div>
+
+    <div class="overlay overlay--fatal" id="fatal-overlay" hidden>
+      <div class="fatal-card">
+        <span class="fatal-card__seal"><svg><use href="#i-moon"/></svg></span>
+        <h2 data-i18n="fatal_title">The glasshouse went dark</h2>
+        <p data-i18n="fatal_msg">Something interrupted the garden. Reload to step back inside.</p>
+        <button class="btn btn--gold" id="btn-reload" type="button" data-i18n="fatal_reload">Reload the garden</button>
+      </div>
+    </div>
+
+    <div class="veil" id="screen-veil" aria-hidden="true">
+      <div class="veil__bloom"></div>
+      <div class="veil__petals" id="veil-petals"></div>
+    </div>
+
+    <div class="toast-root" id="toast-root" aria-live="polite" aria-atomic="false"></div>
+    <div class="a11y-live sr-only" id="a11y-live" aria-live="polite"></div>
+  </div>
+
+  <noscript>
+    <div class="noscript">
+      <div class="noscript__card">
+        <h1>AURELIA needs JavaScript</h1>
+        <p>This is a browser Canvas puzzle. Please enable JavaScript, then reload the garden. Nothing is uploaded — your blossoms stay on this device.</p>
+      </div>
+    </div>
+  </noscript>
+
+  <script src="src/sdk/sdk.config.js"></script>
+  <script src="src/sdk/gamesdk.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
